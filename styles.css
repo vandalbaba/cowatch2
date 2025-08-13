@@ -1,0 +1,98 @@
+:root{
+  /* JS yazar */
+  --cols: 4;
+  --card-w: 220px;
+  --card-h: 330px;
+  --gap: 30px;
+
+  /* UI */
+  --frame:#3b2e16; --banner:#c68c53;
+  --pill-bg: rgba(255,255,255,.75); --pill-border: rgba(255,255,255,.9);
+  --btn-1:#6b8cff; --btn-2:#5679ff;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, Segoe UI, Roboto, Arial;
+  color:#0b0c10;
+  background: url("./images/game-bg.png") center/cover no-repeat fixed,
+              linear-gradient(180deg,#f7fbff,#dfe9ff);
+}
+.app{max-width:1200px; margin:0 auto; padding:20px}
+
+/* Start */
+.start-screen{
+  position:fixed; inset:0; z-index:9999;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  background:transparent;
+}
+.start-container{display:flex; flex-direction:column; align-items:center; gap:16px}
+.game-title{font-size:2.4rem; font-weight:900; color:var(--frame); text-align:center}
+.start-image{
+  max-width:520px; width:min(80vw,520px);
+  border:18px solid var(--frame); border-radius:20px; display:block;
+}
+.start-fallback{
+  font-weight:800; color:#fff; background:rgba(0,0,0,.45);
+  padding:10px 14px; border-radius:12px; text-shadow:0 1px 2px rgba(0,0,0,.5);
+}
+
+/* Banner / HUD */
+.full-bleed{width:100vw; margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw)}
+.game-banner{position:sticky; top:0; z-index:1000; display:flex; justify-content:center; align-items:center; gap:10px; min-height:56px; background:linear-gradient(180deg,var(--banner),#ad7746); color:#fff; font-weight:800}
+.hud{position:sticky; top:66px; z-index:900; display:flex; gap:12px; justify-content:center; margin:8px auto 16px}
+.hud-pill{padding:10px 16px; border-radius:999px; background:linear-gradient(180deg,var(--pill-bg),rgba(245,245,245,.86)); border:1px solid var(--pill-border); font-weight:800}
+.primary{appearance:none; border:0; border-radius:14px; padding:10px 16px; cursor:pointer; font-weight:900; background:linear-gradient(180deg,var(--btn-1),var(--btn-2)); color:#fff; box-shadow:0 8px 16px rgba(0,0,0,.15)}
+.mute-btn{appearance:none; border:0; border-radius:10px; padding:8px 10px; cursor:pointer; font-size:18px; background:rgba(255,255,255,.9); box-shadow:0 2px 8px rgba(0,0,0,.25)}
+
+/* Board */
+.board-wrap{display:grid; place-items:center; min-height:calc(100dvh - 160px); padding:10px 0}
+.board{
+  display:grid;
+  grid-template-columns: repeat(var(--cols), var(--card-w));
+  gap: var(--gap);
+  justify-content:center; align-content:center;
+}
+
+/* Card (3:4, no crop) */
+.card{
+  width:var(--card-w); height:var(--card-h);
+  border-radius:16px; position:relative; perspective:1000px;
+  filter: drop-shadow(0 10px 30px rgba(0,0,0,.15));
+}
+.card>button{all:unset; position:absolute; inset:0; cursor:pointer; border-radius:16px; overflow:hidden}
+.face,.back{position:absolute; inset:0; border-radius:16px; backface-visibility:hidden; transform-style:preserve-3d; transition: transform .45s ease, opacity .2s}
+.face{ transform:rotateY(0deg); z-index:2 }
+.back{ transform:rotateY(180deg); z-index:1 }
+.card.flipped .face{ transform:rotateY(180deg) }
+.card.flipped .back{ transform:rotateY(0deg) }
+
+/* images (contain -> kırpma yok) */
+.face img,.back{width:100%; height:100%; object-fit:contain; object-position:center; background:#fff; display:block}
+.card:not(.flipped) .back{visibility:hidden}
+.card.flipped .back{visibility:visible}
+
+/* Celebrate */
+.celebrate[hidden]{display:none}
+.celebrate{position:fixed; inset:0; z-index:2000; display:grid; place-items:center; background: radial-gradient(1200px 600px at 50% -10%, rgba(255,255,255,.9), rgba(0,0,0,.45))}
+.celebrate-card{position:relative; z-index:2; display:grid; gap:10px; place-items:center; text-align:center; padding:24px 28px; border-radius:20px; background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(245,245,255,.96)); box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.celebrate-emojis{font-size:2rem}
+.celebrate-title{margin:0}
+.celebrate-desc{margin:0 0 6px; opacity:.85}
+#confetti{position:absolute; inset:0; pointer-events:none; z-index:1}
+.confetti{position:absolute; top:-10vh; font-size:28px; opacity:0; animation: fall linear forwards}
+@keyframes fall{0%{transform:translateY(-10vh) rotate(0)}8%{opacity:1}100%{transform:translateY(115vh) rotate(540deg); opacity:0}}
+
+/* Finish */
+.finish[hidden]{display:none}
+.finish{position:fixed; inset:0; z-index:3000; display:grid; place-items:center; background: radial-gradient(1200px 600px at 50% -10%, rgba(255,255,255,.9), rgba(0,0,0,.45))}
+.finish-card{position:relative; z-index:2; display:grid; gap:12px; place-items:center; text-align:center; padding:26px 30px; border-radius:20px; background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(245,245,255,.96)); box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.finish-emojis{font-size:3rem}
+.finish-actions{display:flex; gap:10px}
+#confetti-finish{position:absolute; inset:0; pointer-events:none; z-index:1}
+
+/* Responsive */
+@media (max-width:900px){ .hud{ top:62px } }
+@media (max-width:600px){ .app{padding:12px} .hud{gap:10px} }

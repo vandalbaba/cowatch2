@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Cowatch – Memory</title>
+  <link rel="stylesheet" href="./styles.css"/>
+</head>
+<body>
+  <!-- Start Screen (görsel varsa kullanır; yoksa JS SVG fallback'a geçer) -->
+  <section id="start-screen" class="start-screen" aria-label="Start screen">
+    <div class="start-container" id="start-hitarea" tabindex="0" role="button" aria-label="Start the game">
+      <h1 class="game-title">🐄 Cowatch – Memory</h1>
+      <img id="start-image" class="start-image" src="./images/cowatch-start.png" alt="">
+      <div id="start-fallback" class="start-fallback" hidden>Tap anywhere to start</div>
+    </div>
+  </section>
+
+  <!-- Banner -->
+  <header id="banner" class="game-banner full-bleed" hidden>
+    <span class="emoji">🐄</span>
+    <strong>COWATCH</strong>
+    <span class="emoji">🐄</span>
+  </header>
+
+  <!-- HUD -->
+  <div class="hud">
+    <div class="hud-pill"><span id="round">Round: 1/5</span></div>
+    <div class="hud-pill"><span id="moves">Moves: 0</span></div>
+    <button id="restart" class="primary" type="button">Restart</button>
+    <button id="mute-btn" class="mute-btn" type="button" aria-label="Toggle sound">🔊</button>
+  </div>
+
+  <!-- App / Board -->
+  <main id="app" class="app" hidden>
+    <div class="board-wrap">
+      <section id="board" class="board" aria-label="Cards board"></section>
+    </div>
+  </main>
+
+  <!-- Round Celebrate -->
+  <section id="celebrate" class="celebrate" hidden>
+    <div class="celebrate-card">
+      <div class="celebrate-emojis">🎉🐄✨</div>
+      <h2 class="celebrate-title">You gathered the herd, awesome!</h2>
+      <p class="celebrate-desc">Continue?</p>
+      <button id="next" class="primary" type="button">Next</button>
+    </div>
+    <div id="confetti"></div>
+  </section>
+
+  <!-- Finish -->
+  <section id="finish" class="finish" hidden>
+    <div class="finish-card">
+      <div class="finish-emojis">🏁🐄🎉</div>
+      <h2 class="finish-title">Game Complete!</h2>
+      <p class="finish-line"><strong>Moves:</strong> <span id="stat-moves">0</span></p>
+      <p class="finish-line"><strong>Time:</strong> <span id="stat-time">00:00</span></p>
+      <div class="finish-actions">
+        <button id="finish-restart" class="primary" type="button">Restart</button>
+      </div>
+    </div>
+    <div id="confetti-finish"></div>
+  </section>
+
+  <script src="./game.js" defer></script>
+</body>
+</html>
